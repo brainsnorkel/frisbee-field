@@ -42,7 +42,8 @@ FrisbeeField/
 ├── ARViewModel.swift           # State management and field calculations
 ├── ARViewContainer.swift       # AR view with RealityKit integration
 ├── Info.plist                  # App configuration and permissions
-└── README.md                   # This file
+├── README.md                   # This file
+└── FUTURE_FEATURES.md          # Planned features and roadmap
 ```
 
 ## Implementation Details
@@ -104,12 +105,21 @@ Add all `.swift` files to the project and ensure `Info.plist` is set as the proj
 
 ## Future Enhancements
 
-- [ ] Save field configurations
+### Planned Features
+
+See **[FUTURE_FEATURES.md](FUTURE_FEATURES.md)** for detailed specifications on upcoming features:
+
+**Priority Features:**
+- [ ] **Location Saving & Management**: Save field configurations with GPS location and auto-suggested names from geocoding services
+- [ ] **Field Editing**: Edit saved field names, locations, notes, and adjust marker positions
+- [ ] **Satellite Photo Integration** (Stretch Goal): Display field overlay on satellite imagery with hybrid AR-map views
+
+**Additional Enhancements:**
 - [ ] Support for different field types (soccer, football, etc.)
-- [ ] Share field layouts
+- [ ] Share field layouts with team members
 - [ ] Measurement units toggle (meters/yards)
-- [ ] Marker labeling and numbering
 - [ ] Photo capture of AR field layout
+- [ ] Offline map caching for saved fields
 
 ## License
 
