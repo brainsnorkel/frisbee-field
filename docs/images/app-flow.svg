@@ -1,0 +1,120 @@
+<svg width="800" height="1000" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .box { fill: #4A90E2; stroke: #2E5C8A; stroke-width: 2; }
+      .start-box { fill: #5CB85C; stroke: #449D44; stroke-width: 2; }
+      .decision-box { fill: #F0AD4E; stroke: #D58512; stroke-width: 2; }
+      .end-box { fill: #D9534F; stroke: #A94442; stroke-width: 2; }
+      .text { fill: white; font-family: Arial, sans-serif; font-size: 14px; text-anchor: middle; }
+      .title { fill: #333; font-family: Arial, sans-serif; font-size: 20px; font-weight: bold; text-anchor: middle; }
+      .arrow { stroke: #333; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .label { fill: #666; font-family: Arial, sans-serif; font-size: 12px; text-anchor: middle; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#333" />
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="400" y="30" class="title">Frisbee Field AR App - Application Flow</text>
+
+  <!-- Start -->
+  <rect x="300" y="60" width="200" height="60" rx="10" class="start-box"/>
+  <text x="400" y="90" class="text" font-weight="bold">App Launch</text>
+  <text x="400" y="105" class="text" font-size="12">FrisbeeFieldApp</text>
+
+  <!-- Arrow -->
+  <path d="M 400 120 L 400 150" class="arrow"/>
+
+  <!-- Permission Request -->
+  <rect x="300" y="150" width="200" height="60" rx="10" class="box"/>
+  <text x="400" y="175" class="text">Request Permissions</text>
+  <text x="400" y="192" class="text" font-size="12">Camera + Location</text>
+
+  <!-- Arrow -->
+  <path d="M 400 210 L 400 240" class="arrow"/>
+
+  <!-- Location Detection -->
+  <rect x="300" y="240" width="200" height="60" rx="10" class="box"/>
+  <text x="400" y="265" class="text">Start Location</text>
+  <text x="400" y="282" class="text" font-size="12">LocationManager</text>
+
+  <!-- Arrow -->
+  <path d="M 400 300 L 400 330" class="arrow"/>
+
+  <!-- AR Session -->
+  <rect x="300" y="330" width="200" height="60" rx="10" class="box"/>
+  <text x="400" y="355" class="text">Initialize AR Session</text>
+  <text x="400" y="372" class="text" font-size="12">ARKit World Tracking</text>
+
+  <!-- Arrow -->
+  <path d="M 400 390 L 400 420" class="arrow"/>
+
+  <!-- Display Location Info -->
+  <rect x="250" y="420" width="300" height="60" rx="10" class="box"/>
+  <text x="400" y="445" class="text">Display Location Info</text>
+  <text x="400" y="462" class="text" font-size="12">Field Name, Landmark, Street, Suburb</text>
+
+  <!-- Arrow -->
+  <path d="M 400 480 L 400 510" class="arrow"/>
+
+  <!-- First Marker -->
+  <rect x="300" y="510" width="200" height="60" rx="10" class="decision-box"/>
+  <text x="400" y="535" class="text">Tap First Marker</text>
+  <text x="400" y="552" class="text" font-size="12">Raycast to detect position</text>
+
+  <!-- Arrow -->
+  <path d="M 400 570 L 400 600" class="arrow"/>
+
+  <!-- Second Marker -->
+  <rect x="300" y="600" width="200" height="60" rx="10" class="decision-box"/>
+  <text x="400" y="625" class="text">Tap Second Marker</text>
+  <text x="400" y="642" class="text" font-size="12">Calculate distance</text>
+
+  <!-- Arrow -->
+  <path d="M 400 660 L 400 690" class="arrow"/>
+
+  <!-- Calculate Field -->
+  <rect x="250" y="690" width="300" height="60" rx="10" class="box"/>
+  <text x="400" y="715" class="text">Calculate Field Dimensions</text>
+  <text x="400" y="732" class="text" font-size="12">100m x 37m with 25m end zones</text>
+
+  <!-- Arrow -->
+  <path d="M 400 750 L 400 780" class="arrow"/>
+
+  <!-- Render Field -->
+  <rect x="250" y="780" width="300" height="60" rx="10" class="box"/>
+  <text x="400" y="805" class="text">Render AR Field Overlay</text>
+  <text x="400" y="822" class="text" font-size="12">Lines, markers, measurements, labels</text>
+
+  <!-- Arrow -->
+  <path d="M 400 840 L 400 870" class="arrow"/>
+
+  <!-- Show Guides -->
+  <rect x="250" y="870" width="300" height="60" rx="10" class="box"/>
+  <text x="400" y="895" class="text">Display Marker Guides</text>
+  <text x="400" y="912" class="text" font-size="12">Semi-transparent cylinders at 6 positions</text>
+
+  <!-- Arrow -->
+  <path d="M 400 930 L 400 960" class="arrow"/>
+
+  <!-- Confirm -->
+  <rect x="300" y="960" width="200" height="60" rx="10" class="end-box"/>
+  <text x="400" y="985" class="text" font-weight="bold">Field Confirmed</text>
+  <text x="400" y="1002" class="text" font-size="12">Ready to use</text>
+
+  <!-- Side annotations -->
+  <text x="650" y="275" class="label">Background:</text>
+  <text x="650" y="295" class="label">• GPS tracking</text>
+  <text x="650" y="315" class="label">• Reverse geocoding</text>
+  <text x="650" y="335" class="label">• Landmark search</text>
+
+  <text x="150" y="545" class="label">User Actions:</text>
+  <text x="150" y="565" class="label">Point camera</text>
+  <text x="150" y="585" class="label">Tap on ground</text>
+
+  <text x="650" y="725" class="label">Calculations:</text>
+  <text x="650" y="745" class="label">• Direction vector</text>
+  <text x="650" y="765" class="label">• Scale factor</text>
+  <text x="650" y="785" class="label">• 8 corner positions</text>
+</svg>

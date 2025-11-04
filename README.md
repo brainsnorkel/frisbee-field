@@ -11,6 +11,55 @@ An iOS augmented reality application for setting up and measuring Ultimate Frisb
 - **Real-time Measurements**: Distance and dimension measurements displayed in real-time
 - **Smart Field Naming**: Automatic location detection identifies nearby landmarks, streets, and suburbs within 500m radius to suggest meaningful field names for saving and recreation
 
+## Visual Documentation
+
+### Application Flow
+
+![Application Flow](docs/images/app-flow.svg)
+
+The complete workflow from app launch through field confirmation, showing how location detection, AR initialization, and marker placement work together.
+
+### Step-by-Step User Interface
+
+![UI Wireframe Steps](docs/images/ui-wireframe-steps.svg)
+
+Detailed wireframes showing the four main stages of field setup:
+1. **Initial Launch** - Location detection and AR initialization
+2. **First Marker** - Placing the first marker to establish a field corner
+3. **Field Calculated** - Automatic calculation of all 8 marker positions
+4. **Field Confirmed** - Ready for physical marker placement with visual guides
+
+### AR Field View
+
+![AR Field View](docs/images/ar-field-view.svg)
+
+Top-down perspective of how the field appears in the AR view with:
+- White boundary lines for the main field
+- Yellow lines for end zones
+- Blue spheres for placed markers
+- Green cylinders for guide positions
+- Real-time measurements and location information overlay
+
+### Smart Location Feature
+
+![Location Feature](docs/images/location-feature.svg)
+
+Detailed breakdown of the automatic location-based field naming system:
+- GPS tracking and reverse geocoding
+- Landmark search within 500m radius
+- Smart name generation algorithm
+- Benefits for field identification and saving
+
+### Field Dimensions
+
+![Field Dimensions](docs/images/field-dimensions.svg)
+
+Official Ultimate Frisbee field layout showing:
+- 100m x 37m playing field
+- 25m end zones on each side
+- All 8 marker positions
+- Exact measurements and spacing
+
 ## Requirements
 
 - iOS 15.0 or later
@@ -49,6 +98,13 @@ FrisbeeField/
 ├── Info.plist                  # App configuration and permissions
 ├── Assets.xcassets/            # App assets and icons
 ├── .swiftlint.yml              # Code linting configuration
+├── docs/                       # Documentation
+│   └── images/                 # Visual documentation (SVG diagrams)
+│       ├── app-flow.svg
+│       ├── ui-wireframe-steps.svg
+│       ├── ar-field-view.svg
+│       ├── location-feature.svg
+│       └── field-dimensions.svg
 └── README.md                   # This file
 ```
 
