@@ -11,14 +11,17 @@ import Combine
 // TODO: Add CoreLocation import for future location saving feature
 // import CoreLocation
 
-class ARViewModel: ObservableObject {
-    @Published var currentInstruction: String = "Tap on the first field marker"
-    @Published var currentDistance: Double?
-    @Published var canConfirmField: Bool = false
+final class ARViewModel: ObservableObject {
+    @Published internal var currentInstruction: String = "Tap on the first field marker"
+    @Published internal var currentDistance: Double?
+    @Published internal var canConfirmField: Bool = false
+
+    // Location manager for field naming
+    internal let locationManager = LocationManager()
 
     // Marker positions
-    var firstMarkerPosition: simd_float3?
-    var secondMarkerPosition: simd_float3?
+    internal var firstMarkerPosition: simd_float3?
+    internal var secondMarkerPosition: simd_float3?
 
     // Field state
     enum FieldState {
@@ -28,16 +31,22 @@ class ARViewModel: ObservableObject {
         case guidingPlacement
     }
 
-    @Published var state: FieldState = .selectingFirstMarker
+    @Published internal var state: FieldState = .selectingFirstMarker
 
     // Field dimensions (standard Ultimate Frisbee field)
-    let fieldLength: Float = 100.0  // meters (100m + 2x25m endzones = 150m total)
-    let fieldWidth: Float = 37.0    // meters
-    let endZoneDepth: Float = 25.0  // meters
+    private let fieldLength: Float = 100.0  // meters (100m + 2x25m endzones = 150m total)
+    private let fieldWidth: Float = 37.0    // meters
+    private let endZoneDepth: Float = 25.0  // meters
 
     // Calculated field corners and markers
-    var fieldCorners: [simd_float3] = []
-    var markerPositions: [simd_float3] = []
+    internal var fieldCorners: [simd_float3] = []
+    internal var markerPositions: [simd_float3] = []
+
+    // Initialize and start location tracking
+    init() {
+        locationManager.requestPermission()
+        locationManager.startTracking()
+    }
 
     // TODO: Future Feature - Location Saving & Management
     // See FUTURE_FEATURES.md for detailed specifications
@@ -48,7 +57,7 @@ class ARViewModel: ObservableObject {
     // - Persistent storage (CoreData or Codable with FileManager)
 
     // Handle tap on screen - convert to 3D world position
-    func handleTap(at position: simd_float3) {
+    internal func handleTap(at position: simd_float3) {
         switch state {
         case .selectingFirstMarker:
             firstMarkerPosition = position
@@ -114,7 +123,7 @@ class ARViewModel: ObservableObject {
         ]
     }
 
-    func confirmField() {
+    internal func confirmField() {
         state = .guidingPlacement
         currentInstruction = "Field confirmed! Follow the guide to place markers"
 
@@ -128,7 +137,7 @@ class ARViewModel: ObservableObject {
         // 5. Persist to CoreData or file storage
     }
 
-    func reset() {
+    internal func reset() {
         firstMarkerPosition = nil
         secondMarkerPosition = nil
         fieldCorners = []

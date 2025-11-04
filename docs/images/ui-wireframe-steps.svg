@@ -1,0 +1,222 @@
+<svg width="1400" height="800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .device { fill: #34495E; stroke: #2C3E50; stroke-width: 3; }
+      .screen { fill: #ECF0F1; }
+      .camera-view { fill: #87CEEB; }
+      .ui-panel { fill: rgba(0, 0, 0, 0.8); }
+      .ui-text { fill: white; font-family: -apple-system, Arial, sans-serif; font-size: 11px; }
+      .ui-title { fill: white; font-family: -apple-system, Arial, sans-serif; font-size: 13px; font-weight: 600; }
+      .button { fill: #E74C3C; stroke: #C0392B; stroke-width: 2; }
+      .button-green { fill: #27AE60; stroke: #229954; stroke-width: 2; }
+      .button-text { fill: white; font-family: -apple-system, Arial, sans-serif; font-size: 10px; font-weight: 600; text-anchor: middle; }
+      .step-title { fill: #2C3E50; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-anchor: middle; }
+      .step-desc { fill: #555; font-family: Arial, sans-serif; font-size: 11px; text-anchor: middle; }
+      .marker { fill: #3498DB; }
+      .marker-guide { fill: #2ECC71; opacity: 0.6; }
+      .field-line { stroke: white; stroke-width: 2; fill: none; }
+      .badge { fill: #27AE60; }
+      .badge-text { fill: white; font-family: -apple-system, Arial, sans-serif; font-size: 9px; font-weight: 600; }
+    </style>
+  </defs>
+
+  <!-- Main Title -->
+  <text x="700" y="30" style="font-size: 24px; font-weight: bold; fill: #2C3E50; text-anchor: middle;">App Usage Flow - Step by Step</text>
+
+  <!-- STEP 1 -->
+  <g transform="translate(50, 80)">
+    <text x="125" y="0" class="step-title">1. Initial Launch</text>
+    <text x="125" y="18" class="step-desc">Location detected automatically</text>
+
+    <!-- Phone -->
+    <rect x="25" y="30" width="200" height="400" rx="20" class="device"/>
+    <rect x="35" y="55" width="180" height="350" class="camera-view"/>
+
+    <!-- Notch -->
+    <rect x="85" y="40" width="60" height="18" rx="9" class="device"/>
+
+    <!-- Camera view with ground -->
+    <ellipse cx="125" cy="300" rx="80" ry="40" fill="#8FBC8F" opacity="0.6"/>
+
+    <!-- Instruction Panel -->
+    <rect x="45" y="70" width="160" height="55" rx="8" class="ui-panel"/>
+    <text x="55" y="90" class="ui-title">Tap on the first field marker</text>
+    <text x="55" y="110" class="ui-text" font-size="9">(Point camera at ground surface)</text>
+
+    <!-- Location Info -->
+    <rect x="45" y="135" width="160" height="70" rx="8" class="ui-panel"/>
+    <rect x="50" y="140" width="150" height="22" rx="6" class="badge"/>
+    <text x="57" y="154" class="badge-text">🏁 Victoria Park Field</text>
+    <text x="55" y="175" class="ui-text" font-size="9">📍 Victoria Park</text>
+    <text x="55" y="190" class="ui-text" font-size="9">🛣️ Park Street</text>
+
+    <!-- Reset Button -->
+    <rect x="55" y="360" width="70" height="30" rx="8" class="button"/>
+    <text x="90" y="380" class="button-text">↻ Reset</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 270 280 L 320 280" stroke="#3498DB" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+    <polygon points="0 0, 10 3, 0 6" fill="#3498DB"/>
+  </marker>
+
+  <!-- STEP 2 -->
+  <g transform="translate(340, 80)">
+    <text x="125" y="0" class="step-title">2. First Marker</text>
+    <text x="125" y="18" class="step-desc">Marker 1 placed on ground</text>
+
+    <!-- Phone -->
+    <rect x="25" y="30" width="200" height="400" rx="20" class="device"/>
+    <rect x="35" y="55" width="180" height="350" class="camera-view"/>
+    <rect x="85" y="40" width="60" height="18" rx="9" class="device"/>
+
+    <!-- Ground with first marker -->
+    <ellipse cx="125" cy="300" rx="80" ry="40" fill="#8FBC8F" opacity="0.6"/>
+    <circle cx="110" cy="290" r="12" class="marker"/>
+    <circle cx="110" cy="290" r="15" stroke="#3498DB" stroke-width="2" fill="none" opacity="0.5"/>
+
+    <!-- Instruction Panel -->
+    <rect x="45" y="70" width="160" height="45" rx="8" class="ui-panel"/>
+    <text x="55" y="90" class="ui-title">Tap on the second field marker</text>
+    <text x="55" y="105" class="ui-text" font-size="9">Defines field length</text>
+
+    <!-- Location Info -->
+    <rect x="45" y="125" width="160" height="40" rx="8" class="ui-panel"/>
+    <rect x="50" y="130" width="150" height="22" rx="6" class="badge"/>
+    <text x="57" y="144" class="badge-text">🏁 Victoria Park Field</text>
+
+    <!-- Buttons -->
+    <rect x="55" y="360" width="70" height="30" rx="8" class="button"/>
+    <text x="90" y="380" class="button-text">↻ Reset</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 560 280 L 610 280" stroke="#3498DB" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- STEP 3 -->
+  <g transform="translate(630, 80)">
+    <text x="125" y="0" class="step-title">3. Field Calculated</text>
+    <text x="125" y="18" class="step-desc">All 8 marker positions shown</text>
+
+    <!-- Phone -->
+    <rect x="25" y="30" width="200" height="400" rx="20" class="device"/>
+    <rect x="35" y="55" width="180" height="350" class="camera-view"/>
+    <rect x="85" y="40" width="60" height="18" rx="9" class="device"/>
+
+    <!-- Ground with field -->
+    <ellipse cx="125" cy="300" rx="90" ry="50" fill="#8FBC8F" opacity="0.6"/>
+
+    <!-- Field lines -->
+    <rect x="70" y="240" width="110" height="100" class="field-line"/>
+    <line x1="70" y1="220" x2="180" y2="220" stroke="#FFD700" stroke-width="2"/>
+    <line x1="70" y1="360" x2="180" y2="360" stroke="#FFD700" stroke-width="2"/>
+
+    <!-- Markers -->
+    <circle cx="70" cy="240" r="8" class="marker"/>
+    <circle cx="180" cy="240" r="8" class="marker"/>
+    <circle cx="70" cy="280" r="6" class="marker-guide"/>
+    <circle cx="180" cy="280" r="6" class="marker-guide"/>
+    <circle cx="70" cy="310" r="6" class="marker-guide"/>
+    <circle cx="180" cy="310" r="6" class="marker-guide"/>
+
+    <!-- Measurement label -->
+    <text x="125" y="285" style="fill: white; font-size: 9px; text-anchor: middle;">100m</text>
+
+    <!-- Instruction Panel -->
+    <rect x="45" y="70" width="160" height="45" rx="8" class="ui-panel"/>
+    <text x="55" y="88" class="ui-title">Field calculated!</text>
+    <text x="55" y="103" class="ui-text" font-size="9">Place markers at green positions</text>
+
+    <!-- Distance -->
+    <rect x="45" y="120" width="110" height="20" rx="6" fill="rgba(52, 152, 219, 0.8)"/>
+    <text x="52" y="134" class="ui-text" font-size="10">Distance: 100.0m</text>
+
+    <!-- Buttons -->
+    <rect x="55" y="360" width="60" height="28" rx="8" class="button"/>
+    <text x="85" y="378" class="button-text" font-size="9">Reset</text>
+
+    <rect x="125" y="360" width="85" height="28" rx="8" class="button-green"/>
+    <text x="167" y="378" class="button-text" font-size="9">✓ Confirm</text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 850 280 L 900 280" stroke="#3498DB" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+
+  <!-- STEP 4 -->
+  <g transform="translate(920, 80)">
+    <text x="125" y="0" class="step-title">4. Field Confirmed</text>
+    <text x="125" y="18" class="step-desc">Ready for marker placement</text>
+
+    <!-- Phone -->
+    <rect x="25" y="30" width="200" height="400" rx="20" class="device"/>
+    <rect x="35" y="55" width="180" height="350" class="camera-view"/>
+    <rect x="85" y="40" width="60" height="18" rx="9" class="device"/>
+
+    <!-- Ground with complete field -->
+    <ellipse cx="125" cy="300" rx="90" ry="50" fill="#8FBC8F" opacity="0.6"/>
+
+    <!-- Complete field -->
+    <rect x="70" y="230" width="110" height="110" class="field-line"/>
+    <line x1="70" y1="210" x2="180" y2="210" stroke="#FFD700" stroke-width="2"/>
+    <line x1="70" y1="360" x2="180" y2="360" stroke="#FFD700" stroke-width="2"/>
+    <line x1="70" y1="210" x2="70" y2="230" stroke="#FFD700" stroke-width="2"/>
+    <line x1="180" y1="210" x2="180" y2="230" stroke="#FFD700" stroke-width="2"/>
+    <line x1="70" y1="340" x2="70" y2="360" stroke="#FFD700" stroke-width="2"/>
+    <line x1="180" y1="340" x2="180" y2="360" stroke="#FFD700" stroke-width="2"/>
+
+    <!-- All guide markers with labels -->
+    <g>
+      <circle cx="70" cy="230" r="6" class="marker-guide"/>
+      <text x="70" y="223" style="fill: white; font-size: 8px; text-anchor: middle;">M1</text>
+
+      <circle cx="180" cy="230" r="6" class="marker-guide"/>
+      <text x="180" y="223" style="fill: white; font-size: 8px; text-anchor: middle;">M2</text>
+
+      <circle cx="70" cy="270" r="6" class="marker-guide"/>
+      <text x="70" y="263" style="fill: white; font-size: 8px; text-anchor: middle;">M3</text>
+
+      <circle cx="180" cy="270" r="6" class="marker-guide"/>
+      <text x="180" y="263" style="fill: white; font-size: 8px; text-anchor: middle;">M4</text>
+
+      <circle cx="70" cy="310" r="6" class="marker-guide"/>
+      <text x="70" y="303" style="fill: white; font-size: 8px; text-anchor: middle;">M5</text>
+
+      <circle cx="180" cy="310" r="6" class="marker-guide"/>
+      <text x="180" y="303" style="fill: white; font-size: 8px; text-anchor: middle;">M6</text>
+    </g>
+
+    <!-- Success Panel -->
+    <rect x="45" y="70" width="160" height="55" rx="8" class="ui-panel"/>
+    <text x="55" y="88" class="ui-title" style="fill: #2ECC71;">✓ Field Confirmed</text>
+    <text x="55" y="103" class="ui-text" font-size="9">Follow guides to place</text>
+    <text x="55" y="117" class="ui-text" font-size="9">remaining 6 markers</text>
+
+    <!-- Reset Button -->
+    <rect x="85" y="360" width="80" height="28" rx="8" class="button"/>
+    <text x="125" y="378" class="button-text" font-size="9">↻ Reset</text>
+  </g>
+
+  <!-- Bottom Legend -->
+  <g transform="translate(50, 650)">
+    <text x="0" y="0" style="font-size: 16px; font-weight: 600; fill: #2C3E50;">Key Features Illustrated:</text>
+
+    <rect x="0" y="15" width="300" height="90" rx="8" fill="#ECF0F1" stroke="#BDC3C7" stroke-width="2"/>
+    <text x="10" y="35" style="font-size: 12px; fill: #2C3E50;">✓ Real-time location-based field naming</text>
+    <text x="10" y="55" style="font-size: 12px; fill: #2C3E50;">✓ AR raycasting for accurate placement</text>
+    <text x="10" y="75" style="font-size: 12px; fill: #2C3E50;">✓ Distance measurements and scaling</text>
+    <text x="10" y="95" style="font-size: 12px; fill: #2C3E50;">✓ Visual guides for remaining markers</text>
+
+    <rect x="320" y="15" width="300" height="90" rx="8" fill="#ECF0F1" stroke="#BDC3C7" stroke-width="2"/>
+    <text x="330" y="35" style="font-size: 12px; fill: #2C3E50;">🔵 Blue circles = Placed markers</text>
+    <text x="330" y="55" style="font-size: 12px; fill: #2C3E50;">🟢 Green circles = Guide positions</text>
+    <text x="330" y="75" style="font-size: 12px; fill: #2C3E50;">⚪ White lines = Field boundaries</text>
+    <text x="330" y="95" style="font-size: 12px; fill: #2C3E50;">🟡 Yellow lines = End zones</text>
+
+    <rect x="640" y="15" width="300" height="90" rx="8" fill="#ECF0F1" stroke="#BDC3C7" stroke-width="2"/>
+    <text x="650" y="35" style="font-size: 12px; fill: #2C3E50;">📏 Field: 100m × 37m</text>
+    <text x="650" y="55" style="font-size: 12px; fill: #2C3E50;">📏 End zones: 25m each</text>
+    <text x="650" y="75" style="font-size: 12px; fill: #2C3E50;">📍 Total: 150m including end zones</text>
+    <text x="650" y="95" style="font-size: 12px; fill: #2C3E50;">🎯 8 marker positions calculated</text>
+  </g>
+</svg>

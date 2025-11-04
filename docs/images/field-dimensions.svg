@@ -1,0 +1,156 @@
+<svg width="900" height="700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .field-grass { fill: #7CB342; }
+      .endzone { fill: #9CCC65; opacity: 0.6; }
+      .field-line { stroke: white; stroke-width: 3; fill: none; }
+      .endzone-line { stroke: #FFD700; stroke-width: 3; fill: none; }
+      .marker { fill: #2196F3; stroke: #1976D2; stroke-width: 2; }
+      .marker-label { fill: white; font-family: Arial, sans-serif; font-size: 14px; font-weight: bold; text-anchor: middle; }
+      .dimension-line { stroke: #E91E63; stroke-width: 2; fill: none; stroke-dasharray: 5,5; }
+      .dimension-text { fill: #E91E63; font-family: Arial, sans-serif; font-size: 16px; font-weight: bold; text-anchor: middle; }
+      .dimension-label { fill: #E91E63; font-family: Arial, sans-serif; font-size: 13px; text-anchor: middle; }
+      .title { fill: #1B5E20; font-family: Arial, sans-serif; font-size: 24px; font-weight: bold; text-anchor: middle; }
+      .subtitle { fill: #33691E; font-family: Arial, sans-serif; font-size: 16px; text-anchor: middle; }
+      .note { fill: #555; font-family: Arial, sans-serif; font-size: 12px; }
+      .arrow { stroke: #E91E63; stroke-width: 2; fill: none; marker-end: url(#arrowhead); marker-start: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <polygon points="0 2, 10 5, 0 8" fill="#E91E63"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="450" y="35" class="title">Ultimate Frisbee Field Dimensions</text>
+  <text x="450" y="60" class="subtitle">Official USAU Regulation Field Layout</text>
+
+  <!-- Field Background -->
+  <rect x="150" y="120" width="600" height="300" class="field-grass"/>
+
+  <!-- End Zones -->
+  <rect x="150" y="120" width="600" height="75" class="endzone"/>
+  <rect x="150" y="345" width="600" height="75" class="endzone"/>
+
+  <!-- Field Lines -->
+  <!-- End zone 1 back line -->
+  <line x1="150" y1="120" x2="750" y2="120" class="endzone-line"/>
+  <!-- End zone 1 front line / Goal line -->
+  <line x1="150" y1="195" x2="750" y2="195" class="field-line"/>
+  <!-- End zone 2 front line / Goal line -->
+  <line x1="150" y1="345" x2="750" y2="345" class="field-line"/>
+  <!-- End zone 2 back line -->
+  <line x1="150" y1="420" x2="750" y2="420" class="endzone-line"/>
+  <!-- Sidelines -->
+  <line x1="150" y1="120" x2="150" y2="420" class="field-line"/>
+  <line x1="750" y1="120" x2="750" y2="420" class="field-line"/>
+
+  <!-- Markers (8 corners) -->
+  <circle cx="150" cy="120" r="12" class="marker"/>
+  <text x="150" y="115" class="marker-label">1</text>
+
+  <circle cx="750" cy="120" r="12" class="marker"/>
+  <text x="750" y="115" class="marker-label">2</text>
+
+  <circle cx="150" cy="195" r="12" class="marker"/>
+  <text x="150" y="200" class="marker-label">3</text>
+
+  <circle cx="750" cy="195" r="12" class="marker"/>
+  <text x="750" y="200" class="marker-label">4</text>
+
+  <circle cx="150" cy="345" r="12" class="marker"/>
+  <text x="150" y="350" class="marker-label">5</text>
+
+  <circle cx="750" cy="345" r="12" class="marker"/>
+  <text x="750" y="350" class="marker-label">6</text>
+
+  <circle cx="150" cy="420" r="12" class="marker"/>
+  <text x="150" y="425" class="marker-label">7</text>
+
+  <circle cx="750" cy="420" r="12" class="marker"/>
+  <text x="750" y="425" class="marker-label">8</text>
+
+  <!-- Dimension Lines and Labels -->
+
+  <!-- Total Length (left side) -->
+  <line x1="100" y1="120" x2="100" y2="420" class="arrow"/>
+  <text x="70" y="275" class="dimension-text" transform="rotate(-90, 70, 275)">150m</text>
+  <text x="115" y="275" class="dimension-label" transform="rotate(-90, 115, 275)">Total Length</text>
+
+  <!-- End Zone 1 Depth -->
+  <line x1="120" y1="120" x2="120" y2="195" class="arrow"/>
+  <text x="95" y="160" class="dimension-text" transform="rotate(-90, 95, 160)">25m</text>
+
+  <!-- Playing Field Length -->
+  <line x1="120" y1="195" x2="120" y2="345" class="arrow"/>
+  <text x="95" y="272" class="dimension-text" transform="rotate(-90, 95, 272)">100m</text>
+
+  <!-- End Zone 2 Depth -->
+  <line x1="120" y1="345" x2="120" y2="420" class="arrow"/>
+  <text x="95" y="385" class="dimension-text" transform="rotate(-90, 95, 385)">25m</text>
+
+  <!-- Width (top) -->
+  <line x1="150" y1="85" x2="750" y2="85" class="arrow"/>
+  <text x="450" y="75" class="dimension-text">37m</text>
+  <text x="450" y="105" class="dimension-label">Field Width</text>
+
+  <!-- Labels for zones -->
+  <text x="450" y="160" style="fill: white; font-size: 20px; font-weight: bold; text-anchor: middle; opacity: 0.8;">END ZONE 1</text>
+  <text x="450" y="275" style="fill: white; font-size: 22px; font-weight: bold; text-anchor: middle; opacity: 0.9;">PLAYING FIELD</text>
+  <text x="450" y="385" style="fill: white; font-size: 20px; font-weight: bold; text-anchor: middle; opacity: 0.8;">END ZONE 2</text>
+
+  <!-- Legend Box -->
+  <g transform="translate(150, 480)">
+    <rect x="0" y="0" width="600" height="180" rx="8" fill="white" stroke="#333" stroke-width="2"/>
+
+    <text x="10" y="25" style="font-size: 16px; font-weight: bold; fill: #1B5E20;">Marker Placement Guide</text>
+
+    <!-- Columns -->
+    <g transform="translate(10, 40)">
+      <text x="0" y="0" style="font-size: 13px; font-weight: 600; fill: #333;">Position</text>
+      <text x="0" y="25" class="note">M1 & M2</text>
+      <text x="0" y="45" class="note">M3 & M4</text>
+      <text x="0" y="65" class="note">M5 & M6</text>
+      <text x="0" y="85" class="note">M7 & M8</text>
+      <text x="0" y="115" class="note" font-weight="600">Order of Placement:</text>
+      <text x="0" y="135" class="note">1. Place M3 & M4 first (app uses these to calculate field)</text>
+      <text x="0" y="150" class="note">2. App displays remaining 6 marker positions</text>
+    </g>
+
+    <g transform="translate(120, 40)">
+      <text x="0" y="0" style="font-size: 13px; font-weight: 600; fill: #333;">Location</text>
+      <text x="0" y="25" class="note">End Zone 1 back corners</text>
+      <text x="0" y="45" class="note">End Zone 1 front (Goal line)</text>
+      <text x="0" y="65" class="note">End Zone 2 front (Goal line)</text>
+      <text x="0" y="85" class="note">End Zone 2 back corners</text>
+    </g>
+
+    <g transform="translate(350, 40)">
+      <text x="0" y="0" style="font-size: 13px; font-weight: 600; fill: #333;">Spacing</text>
+      <text x="0" y="25" class="note">37m apart (field width)</text>
+      <text x="0" y="45" class="note">37m apart (field width)</text>
+      <text x="0" y="65" class="note">37m apart (field width)</text>
+      <text x="0" y="85" class="note">37m apart (field width)</text>
+    </g>
+
+    <!-- Color Legend -->
+    <g transform="translate(460, 40)">
+      <text x="0" y="0" style="font-size: 13px; font-weight: 600; fill: #333;">Legend</text>
+      <line x1="0" y1="10" x2="30" y2="10" class="field-line"/>
+      <text x="35" y="15" class="note">Goal Lines</text>
+
+      <line x1="0" y1="30" x2="30" y2="30" class="endzone-line"/>
+      <text x="35" y="35" class="note">End Lines</text>
+
+      <circle cx="15" cy="50" r="8" class="marker"/>
+      <text x="35" y="55" class="note">Markers</text>
+
+      <rect x="0" y="65" width="30" height="15" class="endzone"/>
+      <text x="35" y="75" class="note">End Zones</text>
+    </g>
+  </g>
+
+  <!-- Notes -->
+  <text x="50" y="685" style="font-size: 11px; fill: #777; font-style: italic;">
+    * App automatically calculates and scales field proportions based on two placed markers
+  </text>
+</svg>
