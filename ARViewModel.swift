@@ -14,6 +14,9 @@ final class ARViewModel: ObservableObject {
     @Published internal var currentDistance: Double?
     @Published internal var canConfirmField: Bool = false
 
+    // Location manager for field naming
+    internal let locationManager = LocationManager()
+
     // Marker positions
     internal var firstMarkerPosition: simd_float3?
     internal var secondMarkerPosition: simd_float3?
@@ -36,6 +39,12 @@ final class ARViewModel: ObservableObject {
     // Calculated field corners and markers
     internal var fieldCorners: [simd_float3] = []
     internal var markerPositions: [simd_float3] = []
+
+    // Initialize and start location tracking
+    init() {
+        locationManager.requestPermission()
+        locationManager.startTracking()
+    }
 
     // Handle tap on screen - convert to 3D world position
     internal func handleTap(at position: simd_float3) {

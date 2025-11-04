@@ -9,12 +9,14 @@ An iOS augmented reality application for setting up and measuring Ultimate Frisb
 - **Visual Field Overlay**: See the complete field layout with measurements in AR
 - **Marker Placement Guidance**: Virtual markers show where to place remaining physical markers
 - **Real-time Measurements**: Distance and dimension measurements displayed in real-time
+- **Smart Field Naming**: Automatic location detection identifies nearby landmarks, streets, and suburbs within 500m radius to suggest meaningful field names for saving and recreation
 
 ## Requirements
 
 - iOS 15.0 or later
 - Device with ARKit support (iPhone 6s or later, iPad Pro, iPad 5th generation or later)
 - Camera permission
+- Location permission (for field naming feature)
 
 ## Field Specifications
 
@@ -26,12 +28,14 @@ The app uses standard Ultimate Frisbee field dimensions:
 
 ## How to Use
 
-1. **Launch the app** and point your camera at a flat surface
-2. **Tap on the first field marker** - this establishes one corner of the field
-3. **Tap on the second field marker** - this defines the field length and orientation
-4. **View the calculated field** - the app will overlay the complete field with measurements
-5. **Follow the guides** - semi-transparent markers show where to place the remaining physical markers
-6. **Confirm the field** when satisfied with the layout
+1. **Launch the app** and grant camera and location permissions when prompted
+2. **View location info** - the app automatically detects and displays the field name based on nearby landmarks
+3. **Point your camera** at a flat surface
+4. **Tap on the first field marker** - this establishes one corner of the field
+5. **Tap on the second field marker** - this defines the field length and orientation
+6. **View the calculated field** - the app will overlay the complete field with measurements
+7. **Follow the guides** - semi-transparent markers show where to place the remaining physical markers
+8. **Confirm the field** when satisfied with the layout
 
 ## Project Structure
 
@@ -41,16 +45,22 @@ FrisbeeField/
 ├── ContentView.swift           # Main UI with AR view and controls
 ├── ARViewModel.swift           # State management and field calculations
 ├── ARViewContainer.swift       # AR view with RealityKit integration
+├── LocationManager.swift       # Location services and field naming
 ├── Info.plist                  # App configuration and permissions
+├── Assets.xcassets/            # App assets and icons
+├── .swiftlint.yml              # Code linting configuration
 └── README.md                   # This file
 ```
 
 ## Implementation Details
 
-### AR Technology
+### Technologies
 - **ARKit**: World tracking and plane detection
 - **RealityKit**: 3D rendering and entity management
+- **CoreLocation**: GPS location tracking and reverse geocoding
+- **MapKit**: Nearby landmark and point of interest search
 - **SwiftUI**: Modern declarative UI
+- **Combine**: Reactive data flow
 
 ### Key Components
 
@@ -60,6 +70,7 @@ Manages the application state including:
 - Field dimension calculations
 - Distance measurements
 - State transitions
+- Location manager integration
 
 #### ARViewContainer
 Handles AR functionality:
@@ -67,6 +78,14 @@ Handles AR functionality:
 - Raycasting to detect surface positions
 - 3D entity rendering (markers, lines, labels)
 - Camera tracking
+
+#### LocationManager
+Provides location-based field naming:
+- GPS location tracking with CoreLocation
+- Reverse geocoding for address details (street, suburb)
+- MapKit search for nearby landmarks and POI within 500m
+- Smart field name generation based on proximity
+- Real-time location updates
 
 #### Field Calculation
 The app uses the two selected markers to:
@@ -102,14 +121,20 @@ Add all `.swift` files to the project and ensure `Info.plist` is set as the proj
 
 **Field not appearing**: Verify that both markers have been placed successfully
 
+**Location not showing**: Ensure location permissions are granted in Settings → Privacy → Location Services
+
+**No landmarks found**: The app searches within 500m radius - you may be in an area without registered landmarks or POIs
+
 ## Future Enhancements
 
-- [ ] Save field configurations
+- [x] Smart field naming with location detection
+- [ ] Save field configurations with location data
 - [ ] Support for different field types (soccer, football, etc.)
 - [ ] Share field layouts
 - [ ] Measurement units toggle (meters/yards)
 - [ ] Marker labeling and numbering
 - [ ] Photo capture of AR field layout
+- [ ] Field history and favorites
 
 ## License
 
