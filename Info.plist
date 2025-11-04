@@ -4,6 +4,8 @@
 <dict>
     <key>NSCameraUsageDescription</key>
     <string>Camera access is required for AR field marker placement and visualization</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Location access is used to identify and name the field based on nearby landmarks, streets, and suburbs for easy saving and recreation</string>
     <key>UIRequiredDeviceCapabilities</key>
     <array>
         <string>arkit</string>
@@ -14,18 +16,6 @@
     <dict>
         <key>UIApplicationSupportsMultipleScenes</key>
         <false/>
-        <key>UISceneConfigurations</key>
-        <dict>
-            <key>UIWindowSceneSessionRoleApplication</key>
-            <array>
-                <dict>
-                    <key>UISceneConfigurationName</key>
-                    <string>Default Configuration</string>
-                    <key>UISceneDelegateClassName</key>
-                    <string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
-                </dict>
-            </array>
-        </dict>
     </dict>
     <key>CFBundleDisplayName</key>
     <string>Frisbee Field</string>

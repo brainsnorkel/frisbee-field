@@ -22,6 +22,10 @@ struct ContentView: View {
                 InstructionPanel(viewModel: viewModel)
                     .padding()
 
+                // Location information panel
+                LocationInfoPanel(viewModel: viewModel)
+                    .padding(.horizontal)
+
                 Spacer()
 
                 // Bottom controls
@@ -54,6 +58,68 @@ struct InstructionPanel: View {
                     .background(Color.blue.opacity(0.7))
                     .cornerRadius(8)
             }
+        }
+    }
+}
+
+// Location information panel showing field name and location details
+struct LocationInfoPanel: View {
+    @ObservedObject var viewModel: ARViewModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            // Suggested field name
+            if !viewModel.locationManager.suggestedFieldName.isEmpty {
+                HStack {
+                    Image(systemName: "flag.fill")
+                        .foregroundColor(.green)
+                    Text(viewModel.locationManager.suggestedFieldName)
+                        .font(.title3)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(Color.green.opacity(0.8))
+                .cornerRadius(8)
+            }
+
+            // Location details
+            VStack(alignment: .leading, spacing: 4) {
+                if !viewModel.locationManager.nearbyLandmark.isEmpty {
+                    HStack {
+                        Image(systemName: "mappin.circle.fill")
+                            .foregroundColor(.orange)
+                        Text(viewModel.locationManager.nearbyLandmark)
+                            .font(.caption)
+                            .foregroundColor(.white)
+                    }
+                }
+
+                if !viewModel.locationManager.street.isEmpty {
+                    HStack {
+                        Image(systemName: "road.lanes")
+                            .foregroundColor(.blue)
+                        Text(viewModel.locationManager.street)
+                            .font(.caption)
+                            .foregroundColor(.white)
+                    }
+                }
+
+                if !viewModel.locationManager.suburb.isEmpty {
+                    HStack {
+                        Image(systemName: "building.2.fill")
+                            .foregroundColor(.purple)
+                        Text(viewModel.locationManager.suburb)
+                            .font(.caption)
+                            .foregroundColor(.white)
+                    }
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Color.black.opacity(0.6))
+            .cornerRadius(8)
         }
     }
 }

@@ -1,0 +1,197 @@
+<svg width="1000" height="600" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .device { fill: #2C3E50; stroke: #1A252F; stroke-width: 3; }
+      .screen { fill: #E8F5E9; }
+      .panel { fill: rgba(0, 0, 0, 0.85); }
+      .panel-light { fill: rgba(255, 255, 255, 0.95); }
+      .text-white { fill: white; font-family: -apple-system, Arial, sans-serif; }
+      .text-dark { fill: #2C3E50; font-family: -apple-system, Arial, sans-serif; }
+      .badge { fill: #27AE60; }
+      .badge-orange { fill: #F39C12; }
+      .badge-blue { fill: #3498DB; }
+      .badge-purple { fill: #9B59B6; }
+      .icon { fill: white; }
+      .title { fill: #1B5E20; font-family: Arial, sans-serif; font-size: 22px; font-weight: bold; text-anchor: middle; }
+      .subtitle { fill: #555; font-family: Arial, sans-serif; font-size: 14px; }
+    </style>
+  </defs>
+
+  <!-- Title -->
+  <text x="500" y="35" class="title">Smart Location-Based Field Naming</text>
+
+  <!-- Left side - Phone mockup -->
+  <g transform="translate(50, 80)">
+    <text x="100" y="-10" class="subtitle" text-anchor="middle">App View</text>
+
+    <!-- iPhone -->
+    <rect x="0" y="10" width="200" height="450" rx="25" class="device"/>
+    <rect x="10" y="40" width="180" height="390" fill="#87CEEB"/>
+    <rect x="70" y="20" width="60" height="20" rx="10" class="device"/>
+
+    <!-- Location Panel on phone -->
+    <rect x="20" y="55" width="160" height="150" rx="10" class="panel"/>
+
+    <!-- Field Name Badge -->
+    <rect x="25" y="62" width="150" height="32" rx="8" class="badge"/>
+    <g transform="translate(30, 72)">
+      <circle cx="8" cy="6" r="7" fill="white"/>
+      <path d="M 8 2 L 8 10 M 5 6 L 11 6" stroke="#27AE60" stroke-width="2"/>
+    </g>
+    <text x="50" y="84" class="text-white" font-size="14" font-weight="bold">Victoria Park Field</text>
+
+    <!-- Location details -->
+    <g transform="translate(25, 105)">
+      <!-- Landmark -->
+      <circle cx="10" cy="10" r="8" class="badge-orange"/>
+      <path d="M 10 6 L 10 14 M 10 6 C 10 6 13 8 13 10 C 13 12 10 14 10 14 C 10 14 7 12 7 10 C 7 8 10 6 10 6"
+            stroke="white" stroke-width="1.5" fill="none"/>
+      <text x="24" y="14" class="text-white" font-size="11">Victoria Park</text>
+      <text x="24" y="26" class="text-white" font-size="8" opacity="0.7">(120m away)</text>
+
+      <!-- Street -->
+      <circle cx="10" cy="45" r="8" class="badge-blue"/>
+      <path d="M 6 45 L 14 45 M 8 42 L 8 48 M 12 42 L 12 48" stroke="white" stroke-width="1.5"/>
+      <text x="24" y="49" class="text-white" font-size="11">Park Street</text>
+
+      <!-- Suburb -->
+      <circle cx="10" cy="75" r="8" class="badge-purple"/>
+      <rect x="6" y="73" width="8" height="6" fill="white"/>
+      <rect x="7" y="70" width="6" height="3" fill="white"/>
+      <text x="24" y="79" class="text-white" font-size="11">Fitzroy</text>
+    </g>
+
+    <!-- Instruction -->
+    <rect x="20" y="220" width="160" height="50" rx="8" class="panel"/>
+    <text x="30" y="242" class="text-white" font-size="12" font-weight="600">Tap on the first marker</text>
+    <text x="30" y="258" class="text-white" font-size="9">Point camera at ground</text>
+  </g>
+
+  <!-- Arrow -->
+  <g transform="translate(280, 280)">
+    <path d="M 0 0 L 60 0" stroke="#27AE60" stroke-width="4" fill="none" marker-end="url(#green-arrow)"/>
+    <text x="30" y="-10" style="fill: #27AE60; font-size: 12px; text-anchor: middle; font-weight: 600;">
+      Auto-detected
+    </text>
+  </g>
+  <marker id="green-arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+    <polygon points="0 0, 10 3, 0 6" fill="#27AE60"/>
+  </marker>
+
+  <!-- Right side - Process explanation -->
+  <g transform="translate(360, 80)">
+    <text x="0" y="-10" class="subtitle">How It Works</text>
+
+    <!-- Process boxes -->
+    <g transform="translate(0, 20)">
+      <!-- Step 1 -->
+      <rect x="0" y="0" width="280" height="75" rx="8" class="panel-light" stroke="#27AE60" stroke-width="2"/>
+      <circle cx="20" cy="38" r="15" fill="#27AE60"/>
+      <text x="20" y="44" style="fill: white; font-size: 16px; font-weight: bold; text-anchor: middle;">1</text>
+      <text x="45" y="25" class="text-dark" font-size="13" font-weight="600">GPS Location Tracking</text>
+      <text x="45" y="42" class="text-dark" font-size="10">CoreLocation gets current coordinates</text>
+      <text x="45" y="58" class="text-dark" font-size="10">Accurate to within 10-20 meters</text>
+
+      <!-- Step 2 -->
+      <g transform="translate(0, 95)">
+        <rect x="0" y="0" width="280" height="75" rx="8" class="panel-light" stroke="#3498DB" stroke-width="2"/>
+        <circle cx="20" cy="38" r="15" fill="#3498DB"/>
+        <text x="20" y="44" style="fill: white; font-size: 16px; font-weight: bold; text-anchor: middle;">2</text>
+        <text x="45" y="25" class="text-dark" font-size="13" font-weight="600">Reverse Geocoding</text>
+        <text x="45" y="42" class="text-dark" font-size="10">Converts GPS to address components</text>
+        <text x="45" y="58" class="text-dark" font-size="10">Gets street name and suburb/locality</text>
+      </g>
+
+      <!-- Step 3 -->
+      <g transform="translate(0, 190)">
+        <rect x="0" y="0" width="280" height="75" rx="8" class="panel-light" stroke="#F39C12" stroke-width="2"/>
+        <circle cx="20" cy="38" r="15" fill="#F39C12"/>
+        <text x="20" y="44" style="fill: white; font-size: 16px; font-weight: bold; text-anchor: middle;">3</text>
+        <text x="45" y="25" class="text-dark" font-size="13" font-weight="600">Landmark Search</text>
+        <text x="45" y="42" class="text-dark" font-size="10">MapKit searches 500m radius for POIs</text>
+        <text x="45" y="58" class="text-dark" font-size="10">Parks, sports fields, recreation areas</text>
+      </g>
+
+      <!-- Step 4 -->
+      <g transform="translate(0, 285)">
+        <rect x="0" y="0" width="280" height="75" rx="8" class="panel-light" stroke="#9B59B6" stroke-width="2"/>
+        <circle cx="20" cy="38" r="15" fill="#9B59B6"/>
+        <text x="20" y="44" style="fill: white; font-size: 16px; font-weight: bold; text-anchor: middle;">4</text>
+        <text x="45" y="25" class="text-dark" font-size="13" font-weight="600">Smart Name Generation</text>
+        <text x="45" y="42" class="text-dark" font-size="10">Priority: Landmark → Street → Suburb</text>
+        <text x="45" y="58" class="text-dark" font-size="10">Creates meaningful field name for saving</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Bottom - Benefits section -->
+  <g transform="translate(700, 80)">
+    <text x="0" y="-10" class="subtitle">Benefits</text>
+
+    <rect x="0" y="10" width="250" height="450" rx="10" fill="#E8F5E9" stroke="#27AE60" stroke-width="2"/>
+
+    <g transform="translate(15, 35)">
+      <text x="0" y="0" style="font-size: 14px; font-weight: 600; fill: #1B5E20;">Why Location Matters:</text>
+
+      <!-- Benefit 1 -->
+      <g transform="translate(0, 25)">
+        <circle cx="8" cy="8" r="8" fill="#27AE60"/>
+        <text x="8" y="13" style="fill: white; font-size: 14px; font-weight: bold; text-anchor: middle;">✓</text>
+        <text x="22" y="5" style="font-size: 11px; fill: #2C3E50; font-weight: 600;">Easy Field Identification</text>
+        <text x="22" y="20" style="font-size: 9px; fill: #555;">Quickly identify which field</text>
+        <text x="22" y="32" style="font-size: 9px; fill: #555;">configuration you're working with</text>
+      </g>
+
+      <!-- Benefit 2 -->
+      <g transform="translate(0, 80)">
+        <circle cx="8" cy="8" r="8" fill="#27AE60"/>
+        <text x="8" y="13" style="fill: white; font-size: 14px; font-weight: bold; text-anchor: middle;">✓</text>
+        <text x="22" y="5" style="font-size: 11px; fill: #2C3E50; font-weight: 600;">Save & Recreate</text>
+        <text x="22" y="20" style="font-size: 9px; fill: #555;">Save field layouts with location</text>
+        <text x="22" y="32" style="font-size: 9px; fill: #555;">data for future reference</text>
+      </g>
+
+      <!-- Benefit 3 -->
+      <g transform="translate(0, 135)">
+        <circle cx="8" cy="8" r="8" fill="#27AE60"/>
+        <text x="8" y="13" style="fill: white; font-size: 14px; font-weight: bold; text-anchor: middle;">✓</text>
+        <text x="22" y="5" style="font-size: 11px; fill: #2C3E50; font-weight: 600;">Share with Team</text>
+        <text x="22" y="20" style="font-size: 9px; fill: #555;">Share field configurations with</text>
+        <text x="22" y="32" style="font-size: 9px; fill: #555;">recognizable location names</text>
+      </g>
+
+      <!-- Benefit 4 -->
+      <g transform="translate(0, 190)">
+        <circle cx="8" cy="8" r="8" fill="#27AE60"/>
+        <text x="8" y="13" style="fill: white; font-size: 14px; font-weight: bold; text-anchor: middle;">✓</text>
+        <text x="22" y="5" style="font-size: 11px; fill: #2C3E50; font-weight: 600;">Multiple Field Support</text>
+        <text x="22" y="20" style="font-size: 9px; fill: #555;">Manage different fields at</text>
+        <text x="22" y="32" style="font-size: 9px; fill: #555;">different locations</text>
+      </g>
+
+      <!-- Benefit 5 -->
+      <g transform="translate(0, 245)">
+        <circle cx="8" cy="8" r="8" fill="#27AE60"/>
+        <text x="8" y="13" style="fill: white; font-size: 14px; font-weight: bold; text-anchor: middle;">✓</text>
+        <text x="22" y="5" style="font-size: 11px; fill: #2C3E50; font-weight: 600;">Contextual Awareness</text>
+        <text x="22" y="20" style="font-size: 9px; fill: #555;">Know exactly where you are</text>
+        <text x="22" y="32" style="font-size: 9px; fill: #555;">without manually entering data</text>
+      </g>
+
+      <!-- Example -->
+      <g transform="translate(0, 310)">
+        <rect x="0" y="0" width="220" height="90" rx="6" fill="#FFF9C4" stroke="#F9A825" stroke-width="2"/>
+        <text x="8" y="18" style="font-size: 10px; fill: #F57F17; font-weight: 600;">Example Use Case:</text>
+        <text x="8" y="35" style="font-size: 9px; fill: #333;">A team plays at multiple parks.</text>
+        <text x="8" y="50" style="font-size: 9px; fill: #333;">Each field setup is automatically</text>
+        <text x="8" y="65" style="font-size: 9px; fill: #333;">named "Victoria Park Field",</text>
+        <text x="8" y="80" style="font-size: 9px; fill: #333;">"Central Reserve Field", etc.</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Footer note -->
+  <text x="500" y="585" style="font-size: 11px; fill: #777; text-anchor: middle; font-style: italic;">
+    Location services run in background and update automatically - no user interaction required
+  </text>
+</svg>
