@@ -44,14 +44,14 @@ struct ARViewContainer: UIViewRepresentable {
         Coordinator(viewModel: viewModel)
     }
 
-    class Coordinator {
-        var viewModel: ARViewModel
-        weak var arView: ARView?
+    final class Coordinator {
+        internal var viewModel: ARViewModel
+        internal weak var arView: ARView?
 
         // Entity references
-        var markerEntities: [ModelEntity] = []
-        var fieldLineEntities: [ModelEntity] = []
-        var measurementEntities: [ModelEntity] = []
+        private var markerEntities: [ModelEntity] = []
+        private var fieldLineEntities: [ModelEntity] = []
+        private var measurementEntities: [ModelEntity] = []
 
         init(viewModel: ARViewModel) {
             self.viewModel = viewModel
@@ -81,7 +81,7 @@ struct ARViewContainer: UIViewRepresentable {
             }
         }
 
-        func updateScene(_ arView: ARView) {
+        internal func updateScene(_ arView: ARView) {
             // Clear previous field visualization
             clearFieldVisualization(arView)
 
@@ -92,7 +92,7 @@ struct ARViewContainer: UIViewRepresentable {
             }
         }
 
-        func addMarker(at position: simd_float3, arView: ARView, isSelected: Bool) {
+        private func addMarker(at position: simd_float3, arView: ARView, isSelected: Bool) {
             // Create a sphere marker
             let mesh = MeshResource.generateSphere(radius: 0.1)
             let material = SimpleMaterial(
@@ -109,7 +109,7 @@ struct ARViewContainer: UIViewRepresentable {
             markerEntities.append(entity)
         }
 
-        func drawField(_ arView: ARView) {
+        private func drawField(_ arView: ARView) {
             guard !viewModel.fieldCorners.isEmpty else { return }
 
             // Draw field boundaries
@@ -142,7 +142,7 @@ struct ARViewContainer: UIViewRepresentable {
             )
         }
 
-        func drawMarkerGuides(_ arView: ARView) {
+        private func drawMarkerGuides(_ arView: ARView) {
             // Draw guide markers at calculated positions
             for (index, position) in viewModel.markerPositions.enumerated() {
                 // Skip the two already placed markers
@@ -172,7 +172,7 @@ struct ARViewContainer: UIViewRepresentable {
             }
         }
 
-        func drawLine(from start: simd_float3, to end: simd_float3, color: UIColor, arView: ARView) {
+        private func drawLine(from start: simd_float3, to end: simd_float3, color: UIColor, arView: ARView) {
             let distance = simd_distance(start, end)
             let direction = simd_normalize(end - start)
             let midpoint = (start + end) / 2
@@ -197,12 +197,12 @@ struct ARViewContainer: UIViewRepresentable {
             fieldLineEntities.append(entity)
         }
 
-        func addMeasurement(from start: simd_float3, to end: simd_float3, label: String, arView: ARView) {
+        private func addMeasurement(from start: simd_float3, to end: simd_float3, label: String, arView: ARView) {
             let midpoint = (start + end) / 2
             addLabel(at: midpoint + simd_float3(0, 0.3, 0), text: label, arView: arView)
         }
 
-        func addLabel(at position: simd_float3, text: String, arView: ARView) {
+        private func addLabel(at position: simd_float3, text: String, arView: ARView) {
             // Create text mesh
             let mesh = MeshResource.generateText(
                 text,
@@ -226,7 +226,7 @@ struct ARViewContainer: UIViewRepresentable {
             measurementEntities.append(entity)
         }
 
-        func clearFieldVisualization(_ arView: ARView) {
+        private func clearFieldVisualization(_ arView: ARView) {
             // Remove all field-related entities
             for entity in fieldLineEntities {
                 entity.removeFromParent()
