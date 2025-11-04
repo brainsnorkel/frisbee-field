@@ -8,6 +8,8 @@
 import SwiftUI
 import ARKit
 import Combine
+// TODO: Add CoreLocation import for future location saving feature
+// import CoreLocation
 
 final class ARViewModel: ObservableObject {
     @Published internal var currentInstruction: String = "Tap on the first field marker"
@@ -45,6 +47,14 @@ final class ARViewModel: ObservableObject {
         locationManager.requestPermission()
         locationManager.startTracking()
     }
+
+    // TODO: Future Feature - Location Saving & Management
+    // See FUTURE_FEATURES.md for detailed specifications
+    // Add properties for:
+    // - CLLocationManager for GPS coordinates
+    // - CLGeocoder for reverse geocoding (auto-suggest field names)
+    // - @Published var savedFields: [SavedField] = []
+    // - Persistent storage (CoreData or Codable with FileManager)
 
     // Handle tap on screen - convert to 3D world position
     internal func handleTap(at position: simd_float3) {
@@ -116,6 +126,15 @@ final class ARViewModel: ObservableObject {
     internal func confirmField() {
         state = .guidingPlacement
         currentInstruction = "Field confirmed! Follow the guide to place markers"
+
+        // TODO: Future Feature - Save Field Location
+        // See FUTURE_FEATURES.md for detailed specifications
+        // Add functionality to:
+        // 1. Capture GPS coordinates using CLLocationManager
+        // 2. Reverse geocode to get suggested field name (park name, address)
+        // 3. Prompt user to save field with custom name
+        // 4. Store field configuration with SavedField model
+        // 5. Persist to CoreData or file storage
     }
 
     internal func reset() {
